@@ -4,10 +4,10 @@ WVER_STATIONS = {
         "page_url": "https://wver.de/karten_messwerte/Messdatenportal/Stb.%20Heimbach%20UW.html",
         "primary_signal": "wasserstand",
         "signals": {
-            "wasserstand": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWWasserstandBasis.P.json",
+            "wasserstand": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWWasserstandBasis.P_Internet.json",
             "grenzwert_1": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWWasserstandGW1_Homepage_ausgerollt.json",
             "grenzwert_2": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWWasserstandGW2_Homepage_ausgerollt.json",
-            "abfluss": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWAbflussBasis.P.json",
+            "abfluss": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWAbflussBasis.P_Internet.json",
         },
     },
     "stb_obermaubach_uw": {
@@ -15,10 +15,10 @@ WVER_STATIONS = {
         "page_url": "https://wver.de/karten_messwerte/Messdatenportal/Stb.%20Obermaubach%20UW.html",
         "primary_signal": "wasserstand",
         "signals": {
-            "wasserstand": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWWasserstandBasis.P.json",
+            "wasserstand": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWWasserstandBasis.P_Internet.json",
             "grenzwert_1": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWWasserstandGW1_Homepage_ausgerollt.json",
             "grenzwert_2": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWWasserstandGW2_Homepage_ausgerollt.json",
-            "abfluss": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWAbflussBasis.P.json",
+            "abfluss": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWAbflussBasis.P_Internet.json",
         },
     },
     "rur_monschau_lanuk": {
@@ -37,10 +37,10 @@ WVER_STATIONS = {
         "page_url": "https://wver.de/karten_messwerte/Messdatenportal/Rur%20Dedenborn.html",
         "primary_signal": "wasserstand",
         "signals": {
-            "wasserstand": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornWasserstandBasis.P.json",
+            "wasserstand": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornWasserstandBasis.P_Internet.json",
             "grenzwert_1": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornWasserstandGW1_Homepage_ausgerollt.json",
             "grenzwert_2": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornWasserstandGW2_Homepage_ausgerollt.json",
-            "abfluss": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornAbflussBasis.P.json",
+            "abfluss": "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornAbflussBasis.P_Internet.json",
         },
     },
     "rurtalsperre_schwammenauel": {
