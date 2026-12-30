@@ -52,6 +52,29 @@ convert_fetch_url() {
   printf '%s' "$1" | sed 's#^https://#http://#'
 }
 
+last_numeric_pegel_pair() {
+  LC_ALL=C awk '
+    {
+      line = $0
+      while (match(line, /\[[[:space:]]*"[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[^"]+"[[:space:]]*,[[:space:]]*-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?[[:space:]]*\]/)) {
+        pair = substr(line, RSTART, RLENGTH)
+        offset = RSTART + RLENGTH
+        split(pair, parts, ",")
+        ts = parts[1]
+        sub(/^[^"]*"/, "", ts)
+        sub(/".*$/, "", ts)
+        val = parts[2]
+        gsub(/[[:space:]]|\]/, "", val)
+        last = ts ";" val
+        line = substr(line, offset)
+      }
+    }
+    END {
+      if (last != "") print last
+    }
+  '
+}
+
 parse_pegel_tail() {
   fetch_url="$1"
 
@@ -67,15 +90,21 @@ parse_pegel_tail() {
     return 1
   }
 
-  LINE=$(grep '\["' "$TMP_FETCH" | tail -n 1)
+  # Messdaten koennen in einer einzigen Zeile stehen und die Metadaten
+  # enthalten mitunter nicht-UTF-8-kodierte Einheiten. Nur gueltige
+  # Zeitstempel/Wert-Paare auswerten, nicht die gesamte letzte Zeile.
+  LAST_PAIR=$(tail -c 8192 "$TMP_FETCH" | last_numeric_pegel_pair)
+  if [ -z "$LAST_PAIR" ]; then
+    LAST_PAIR=$(last_numeric_pegel_pair < "$TMP_FETCH")
+  fi
 
-  if [ -z "$LINE" ]; then
+  if [ -z "$LAST_PAIR" ]; then
     PARSED_ERROR="Kein [timestamp, value]-Paar gefunden"
     return 1
   fi
 
-  PARSED_TS=$(echo "$LINE" | sed -n 's/.*"\([^"]*\)".*/\1/p')
-  PARSED_VALUE=$(echo "$LINE" | sed -n 's/.*,[[:space:]]*\([0-9.+-][0-9.+-]*\).*/\1/p')
+  PARSED_TS=${LAST_PAIR%%;*}
+  PARSED_VALUE=${LAST_PAIR#*;}
 
   if [ -z "$PARSED_TS" ] || [ -z "$PARSED_VALUE" ]; then
     PARSED_ERROR="Timestamp oder Wert konnte nicht extrahiert werden"
@@ -258,12 +287,12 @@ write_signal_json() {
     first_signal=0
 
   done <<'STATIONS'
-stb_heimbach_uw|Stb. Heimbach UW|wasserstand|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWWasserstandBasis.P.json
-stb_heimbach_uw|Stb. Heimbach UW|abfluss|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWAbflussBasis.P.json
-stb_obermaubach_uw|Stb. Obermaubach UW|abfluss|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWAbflussBasis.P.json
+stb_heimbach_uw|Stb. Heimbach UW|wasserstand|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWWasserstandBasis.P_Internet.json
+stb_heimbach_uw|Stb. Heimbach UW|abfluss|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Heimbach%20UWAbflussBasis.P_Internet.json
+stb_obermaubach_uw|Stb. Obermaubach UW|abfluss|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Stb.%20Obermaubach%20UWAbflussBasis.P_Internet.json
 rur_monschau_lanuk|Rur Monschau LANUK|wasserstand|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20Monschau%20LANUKWasserstandImport_Internet.P.json
-rur_dedenborn|Rur Dedenborn|wasserstand|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornWasserstandBasis.P.json
-rur_dedenborn|Rur Dedenborn|abfluss|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornAbflussBasis.P.json
+rur_dedenborn|Rur Dedenborn|wasserstand|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornWasserstandBasis.P_Internet.json
+rur_dedenborn|Rur Dedenborn|abfluss|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rur%20DedenbornAbflussBasis.P_Internet.json
 rurtalsperre_schwammenauel|Rurtalsperre Schwammenauel|abgabe_hauptsee|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rurtalsperre%20Hauptsee%20AbflussAbflussTag.Mittel.json
 rurtalsperre_schwammenauel|Rurtalsperre Schwammenauel|wasserstand_hauptsee|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rurtalsperre%20Hauptsee%20OWWasserspiegelTag.Mittel.json
 rurtalsperre_schwammenauel|Rurtalsperre Schwammenauel|wasserstand_obersee|https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rurtalsperre%20Obersee%20OWWasserspiegelTag.Mittel.json
